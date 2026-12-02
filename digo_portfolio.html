@@ -123,5 +123,77 @@
 </head>
 <body class="bg-white text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
 
+    <!-- Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Name -->
+        <a href="#home" class="font-extrabold tracking-[0.22em] text-sm sm:text-base uppercase flex items-center gap-2">
+          <span>RHOMNEY</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#home" class="hover:opacity-75 transition">Home</a>
+          <a href="#about" class="hover:opacity-75 transition">About</a>
+          <a href="#interests" class="hover:opacity-75 transition">Interests</a>
+          <a href="#contact" class="hover:opacity-75 transition">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="menu-toggle" aria-label="Open Navigation" class="md:hidden p-2.5 rounded-full hover:bg-white/15 transition">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-white/95 backdrop-blur-md text-slate-800 border-b border-slate-100 shadow-xl px-6 py-5 space-y-3">
+      <a href="#home" class="mobile-nav-link block py-2 text-base font-medium hover:text-orange-500">Home</a>
+      <a href="#about" class="mobile-nav-link block py-2 text-base font-medium hover:text-orange-500">About</a>
+      <a href="#interests" class="mobile-nav-link block py-2 text-base font-medium hover:text-orange-500">Interests</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-base font-medium hover:text-orange-500">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section id="home" class="relative w-full min-h-[85vh] sm:min-h-[92vh] flex items-center justify-center text-center overflow-hidden">
+    <!-- Natlan Background Picture -->
+    <img
+      src="Natlan.webp"
+      onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0284c7/ffffff?text=Natlan.webp';"
+      alt="Natlan Scenery Banner"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+
+    <div class="absolute inset-0 hero-natlan-overlay"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 pt-12 text-white">
+      <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.32em] text-white/90 mb-4">
+        Welcome to my space
+      </p>
+
+      <h1 class="text-5xl sm:text-7xl md:text-8xl font-extralight tracking-tight leading-none mb-5 drop-shadow-sm">
+        Rhomney Digo
+      </h1>
+
+      <p class="text-sm sm:text-lg font-light text-white/90 max-w-xl mx-auto mb-9 tracking-wide">
+        22, loves photography, movies, dogs, and exploring Teyvat.
+      </p>
+
+      <a
+        href="#about"
+        class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-white/80 bg-white/10 backdrop-blur-md text-white text-sm font-medium hover:bg-white hover:text-slate-900 transition-all duration-300"
+      >
+        <span>Get to Know Me</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Personal Life Sections -->
+  <main class="roygbiv-seamless-bg py-20 sm:py-28 space-y-24 sm:space-y-32">
+    
 </body>
 </html>
