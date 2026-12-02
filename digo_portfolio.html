@@ -4,8 +4,124 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rhomney Digo | Personal Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            natlanSky: '#0ea5e9',
+            natlanSunset: '#f97316',
+            natlanGold: '#eab308',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Page Styles */
+    body {
+      background-color: #ffffff;
+      color: #1e293b;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Top Banner Gradient Overlay */
+    .hero-natlan-overlay {
+      background: linear-gradient(
+        135deg,
+        rgba(14, 116, 144, 0.52) 0%,
+        rgba(37, 99, 235, 0.36) 50%,
+        rgba(234, 88, 12, 0.48) 100%
+      );
+    }
+
+    /* Vibrant ROYGBIV Gradient Across All 11 Character Sections */
+    .roygbiv-seamless-bg {
+      background: linear-gradient(
+        180deg,
+        #fda4af 0%,     /* 01. Mavuika - Vibrant Coral Red */
+        #fdba74 9.5%,   /* 02. Xilonen - Vibrant Sunset Orange */
+        #facc15 19%,    /* 03. Kachina - Vibrant Golden Yellow */
+        #bef264 28.5%,  /* 04. Ifa - Vibrant Lime */
+        #86efac 38%,    /* 05. Kinich - True Leaf Green */
+        #67e8f9 47.5%,  /* 06. Chasca - Vibrant Cyan */
+        #93c5fd 57%,    /* 07. Mualani - Vibrant Sky Blue */
+        #a5b4fc 66.5%,  /* 08. Ororon - Vibrant Indigo */
+        #c4b5fd 76%,    /* 09. Iansan - Vibrant Violet */
+        #d8b4fe 85.5%,  /* 10. Citlali - Vibrant Purple */
+        #f9a8d4 94%,    /* 11. Varesa - Vibrant Rose Pink */
+        #f8fafc 100%    /* Smooth blend into Footer */
+      );
+    }
+
+    /* Transparent Splash Art Styling (No Borders or Frames) */
+    .splash-webp {
+      background: transparent;
+      border: none;
+      filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.14));
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+    }
+    .splash-webp:hover {
+      transform: translateY(-8px) scale(1.03);
+      filter: drop-shadow(0 24px 36px rgba(15, 23, 42, 0.2));
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal-row {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-row.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Swipeable Gallery Track */
+    .swipe-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .swipe-track::-webkit-scrollbar {
+      display: none;
+    }
+    .swipe-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Clickable Full-View Photo Cursor */
+    .viewable-photo {
+      cursor: zoom-in;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-white text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
 
 </body>
 </html>
