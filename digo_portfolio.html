@@ -833,7 +833,114 @@
     </div>
   </footer>
 
-  
+  <!-- Scripts -->
+  <script>
+    // Navbar background change on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.remove('bg-transparent', 'text-white');
+        navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'text-slate-800', 'shadow-sm');
+      } else {
+        navbar.classList.add('bg-transparent', 'text-white');
+        navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'text-slate-800', 'shadow-sm');
+      }
+    });
 
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    menuToggle.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('hidden');
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.add('hidden');
+      });
+    });
+
+    // Scroll reveal animation
+    const revealRows = document.querySelectorAll('.reveal-row');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealRows.forEach((row) => observer.observe(row));
+
+    // Swipeable 6-photo carousels
+    document.querySelectorAll('.carousel-box').forEach((box) => {
+      const track = box.querySelector('.swipe-track');
+      const slides = box.querySelectorAll('.swipe-slide');
+      const dotsWrap = box.querySelector('.carousel-dots');
+      const prevBtn = box.querySelector('.carousel-prev');
+      const nextBtn = box.querySelector('.carousel-next');
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.ariaLabel = `Slide ${idx + 1}`;
+        dot.className = `h-1.5 rounded-full transition-all duration-300 ${idx === 0 ? 'w-5 bg-white' : 'w-1.5 bg-white/50'}`;
+        dot.addEventListener('click', () => {
+          track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+        });
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = dotsWrap.querySelectorAll('button');
+      const updateDots = () => {
+        const activeIdx = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((d, i) => {
+          d.className = `h-1.5 rounded-full transition-all duration-300 ${i === activeIdx ? 'w-5 bg-white' : 'w-1.5 bg-white/50'}`;
+        });
+      };
+
+      track.addEventListener('scroll', updateDots, { passive: true });
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+      });
+    });
+
+    // Full-screen Lightbox viewer when any personal photo is clicked
+    const lightbox = document.getElementById('photo-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.viewable-photo').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.remove('hidden');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        lightbox.classList.add('hidden');
+      }
+    });
+  </script>
 </body>
 </html>
